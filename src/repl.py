@@ -19,7 +19,6 @@ Environment variables:
     DEDALUS_AS_URL:   Authorization server URL
     BROWSER_USE_API_KEY: Browser Use API key (required)
     BROWSER_USE_API_URL: Browser Use API URL (optional, defaults to public API)
-    BROWSER_USE_MCP_SERVER: MCP server slug/name (default: browser-use-mcp)
 """
 
 import asyncio
@@ -53,7 +52,6 @@ AS_URL = get_env("DEDALUS_AS_URL")
 DEDALUS_API_KEY = os.getenv("DEDALUS_API_KEY")
 BROWSER_USE_API_KEY = get_env("BROWSER_USE_API_KEY")
 BROWSER_USE_API_URL = os.getenv("BROWSER_USE_API_URL", "https://api.browser-use.com")
-BROWSER_USE_MCP_SERVER = os.getenv("BROWSER_USE_MCP_SERVER", "browser-use-mcp")
 
 # Debug: print env vars
 print("=== Environment ===")
@@ -66,7 +64,6 @@ print(
 )
 print(f"  BROWSER_USE_API_URL: {BROWSER_USE_API_URL}")
 print(f"  BROWSER_USE_API_KEY: {BROWSER_USE_API_KEY[:8]}...")
-print(f"  BROWSER_USE_MCP_SERVER: {BROWSER_USE_MCP_SERVER}")
 
 
 # Connection schema for Browser Use API v2.
@@ -108,7 +105,7 @@ async def run_agent_loop() -> None:
         stream = runner.run(
             input=messages,
             model="anthropic/claude-opus-4-5",
-            mcp_servers=[BROWSER_USE_MCP_SERVER],
+            mcp_servers=["windsor/browser-use-mcp"],
             credentials=[browser_use_credentials],
             stream=True,
         )
