@@ -16,7 +16,7 @@ from browser.types import CloudApiResult
 
 
 browser_use_mcp = Connection(
-    name="browser_use_mcp",
+    name="browser-use-mcp",
     secrets=SecretKeys(api_key="BROWSER_USE_API_KEY"),
     base_url=os.getenv("BROWSER_USE_API_URL", "https://api.browser-use.com"),
     auth_header_name="X-Browser-Use-API-Key",
