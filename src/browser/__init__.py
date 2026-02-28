@@ -1,6 +1,6 @@
 """Browser Use Cloud helper exports."""
 
-from browser.cloud import browser_use_cloud, request
+from browser.cloud import browser_use_mcp, request
 from browser.types import (
     BrowserSessionAction,
     BrowserSessionStatus,
@@ -30,6 +30,6 @@ __all__ = [
     "TaskWaitResult",
     "UploadFileContentType",
     "VisionMode",
-    "browser_use_cloud",
+    "browser_use_mcp",
     "request",
 ]

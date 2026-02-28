@@ -15,8 +15,8 @@ from dedalus_mcp.auth import Connection, SecretKeys
 from browser.types import CloudApiResult
 
 
-browser_use_cloud = Connection(
-    name="browser_use_cloud",
+browser_use_mcp = Connection(
+    name="browser_use_mcp",
     secrets=SecretKeys(api_key="BROWSER_USE_API_KEY"),
     base_url=os.getenv("BROWSER_USE_API_URL", "https://api.browser-use.com"),
     auth_header_name="X-Browser-Use-API-Key",
@@ -44,7 +44,7 @@ async def request(
     """Dispatch Browser Use Cloud API request through Dedalus connection."""
     ctx = get_context()
     final_path = f"{path}{_query(query)}"
-    resp = await ctx.dispatch(browser_use_cloud, HttpRequest(method=method, path=final_path, body=body))
+    resp = await ctx.dispatch(browser_use_mcp, HttpRequest(method=method, path=final_path, body=body))
 
     if resp.success and resp.response is not None:
         status = getattr(resp.response, "status", None)

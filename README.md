@@ -36,6 +36,16 @@ Server endpoint: `http://127.0.0.1:8080/mcp`
 uv run src/client.py
 ```
 
+## Interactive REPL client (DAuth)
+
+```bash
+uv run src/repl.py
+```
+
+This follows the same DAuth interactive pattern used by the Gmail/Linear/Tinker
+sample clients and streams responses from the Dedalus runner.
+It requires the `dedalus_labs` SDK package in your environment.
+
 ## Live connection test (no deploy)
 
 ```bash
@@ -43,7 +53,7 @@ uv run pytest tests/test_connection_live.py -q
 ```
 
 This uses a shared pytest fixture based on
-`ConnectionTester.from_env(browser_use_cloud)` and probes Browser Use API with
+`ConnectionTester.from_env(browser_use_mcp)` and probes Browser Use API with
 `BROWSER_USE_API_KEY` from `.env`. If the key is missing, the test is skipped.
 
 ## Stateless correlation strategy

@@ -13,7 +13,7 @@ import os
 from dedalus_mcp import MCPServer
 from dedalus_mcp.server import TransportSecuritySettings
 
-from browser.cloud import browser_use_cloud
+from browser.cloud import browser_use_mcp
 from tools import browser_tools
 
 
@@ -47,7 +47,7 @@ def create_server() -> MCPServer:
         name="browser-use-mcp",
         version="1.0.0",
         instructions=INSTRUCTIONS,
-        connections=[browser_use_cloud],
+        connections=[browser_use_mcp],
         http_security=TransportSecuritySettings(enable_dns_rebinding_protection=False),
         streamable_http_stateless=True,
         authorization_server=as_url,

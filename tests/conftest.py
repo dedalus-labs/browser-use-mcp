@@ -11,7 +11,7 @@ from dedalus_mcp.testing import ConnectionTester
 from dotenv import load_dotenv
 import pytest
 
-from browser.cloud import browser_use_cloud
+from browser.cloud import browser_use_mcp
 
 
 @pytest.fixture(scope="session")
@@ -20,4 +20,4 @@ def browser_use_connection_tester() -> ConnectionTester:
     load_dotenv()
     if not os.getenv("BROWSER_USE_API_KEY"):
         pytest.skip("BROWSER_USE_API_KEY not set; skipping live Browser Use connection tests")
-    return ConnectionTester.from_env(browser_use_cloud)
+    return ConnectionTester.from_env(browser_use_mcp)
